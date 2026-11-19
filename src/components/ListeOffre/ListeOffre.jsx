@@ -3,38 +3,20 @@
 import Link from "next/link";
 import Select from "react-select";
 import OffreTeaser from "@/components/OffreTeaser/OffreTeaser";
-import {useEffect, useState} from "react";
+import {useMemo, useState} from "react";
 
 export const ListeOffre = ({data}) => {
 
     const [page, setPage] = useState(0);
     const [metier, setMetier] = useState("");
     const [contrat, setContrat] = useState("");
-    const [search, setSearch] = useState(true);
-    const [offres, setOffres] = useState([]);
+    const [filtres, setFiltres] = useState({metier: "", contrat: ""});
 
-
-    useEffect(() => {
-        if (search) {
-            setPage(0);
-            if (metier !== "" || contrat !== "") {
-                setOffres(data.emplois.filter((offre) => {
-                    if (metier !== "" && contrat !== "") {
-                        return offre.metier === metier && offre.contrat === contrat
-                    } else if (metier !== "") {
-                        return offre.metier === metier
-                    } else {
-                        return offre.contrat === contrat
-                    }
-                }))
-            } else {
-                if (data && data.emplois) {
-                    setOffres(data.emplois)
-                }
-            }
-            setSearch(false);
-        }
-    },[search]);
+    // Dérivé des props (et non d'un effet) : rendu côté serveur et à jour dès la navigation client
+    const offres = useMemo(() => (data?.emplois ?? []).filter((offre) =>
+        (filtres.metier === "" || offre.metier === filtres.metier) &&
+        (filtres.contrat === "" || offre.contrat === filtres.contrat)
+    ), [data, filtres]);
 
 
     const nbPerPage = 12;
@@ -45,7 +27,8 @@ export const ListeOffre = ({data}) => {
     const posts = offres.slice(page * nbPerPage, page * nbPerPage + nbPerPage);
 
     function triggerSearch() {
-        setSearch(true);
+        setPage(0);
+        setFiltres({metier, contrat});
     }
 
     function reset() {
