@@ -7,7 +7,8 @@ function strip(html) {
 }
 
 async function getData() {
-    const res = await fetch(`https://${process.env.NEXT_PUBLIC_BACK_DNS}/wp-json/montlucon/v1/offres`)
+    // Lors d'une navigation client, le layout (revalidate = 0) n'est pas réévalué : sans no-store, la liste reste en cache 1 an
+    const res = await fetch(`https://${process.env.NEXT_PUBLIC_BACK_DNS}/wp-json/montlucon/v1/offres`, {cache: 'no-store'})
 
     if (!res.ok) {
         return false;

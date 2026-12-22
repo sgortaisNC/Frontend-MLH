@@ -8,7 +8,7 @@ function strip(html) {
 
 async function getData($slug) {
     const url = `https://${process.env.NEXT_PUBLIC_BACK_DNS}/wp-json/montlucon/v1/page/espace-administrateur`;
-    const res = await fetch(url,{next: {revalidate: 1}});
+    const res = await fetch(url,{cache: 'no-store'});
 
     if (!res.ok) {
         return false;

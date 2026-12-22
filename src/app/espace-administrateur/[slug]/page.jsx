@@ -8,12 +8,7 @@ function strip(html) {
 }
 
 async function getData(slug) {
-    const res = await fetch(`https://${process.env.NEXT_PUBLIC_BACK_DNS}/wp-json/montlucon/v1/page/${slug}`,
-        {
-            next: {
-                revalidate: 1,
-            }
-        });
+    const res = await fetch(`https://${process.env.NEXT_PUBLIC_BACK_DNS}/wp-json/montlucon/v1/page/${slug}`, {cache: 'no-store'});
 
     if (!res.ok) {
         return false;
