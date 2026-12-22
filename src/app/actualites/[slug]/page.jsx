@@ -2,6 +2,7 @@ import '@wordpress/block-library/build-style/common.css';
 import '@wordpress/block-library/build-style/style.css';
 import '@wordpress/block-library/build-style/theme.css';
 import PostNotFound from "@/app/not-found";
+import {notFound} from "next/navigation";
 import Image from 'next/image'
 import Link from "next/link";
 import Titre from "@/components/Titre/Titre";
@@ -64,6 +65,9 @@ export default async function Page({params}) {
     const data = await getData(params.slug)
 
     if (!data) return <PostNotFound/>
+
+    // Fiche retirée : l'API répond 200 avec un tableau vide
+    if (!data[0]) notFound();
 
     const ariane = [
         {

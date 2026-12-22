@@ -1,5 +1,6 @@
 import Titre from "@/components/Titre/Titre";
 import Link from "next/link";
+import {notFound} from "next/navigation";
 import './bien.scss';
 import {MapComponent} from "@/components/Map/MapComponent";
 import {EmblaCarousel} from "@/components/EmblaCarousel/EmblaCarousel";
@@ -66,6 +67,9 @@ export default async function Page({params}) {
     if (!data) return <></>
 
     const bien = data[0];
+
+    // Annonce retirée : l'API répond 200 avec un tableau vide
+    if (!bien) notFound();
 
     const OPTIONS = {}
     const SLIDES = [

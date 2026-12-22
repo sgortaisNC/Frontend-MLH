@@ -1,6 +1,7 @@
 import Titre from "@/components/Titre/Titre";
 import Link from "next/link";
 import PostNotFound from "@/app/not-found";
+import {notFound} from "next/navigation";
 import './offre.scss';
 
 
@@ -65,6 +66,9 @@ export default async function Page({params}) {
     const data = await getData(params.slug)
 
     if (!data) return <PostNotFound/>
+
+    // Fiche retirée : l'API répond 200 avec un tableau vide
+    if (!data[0]) notFound();
 
     const offre = data[0];
 
